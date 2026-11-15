@@ -18,6 +18,7 @@ test('first visit asks before loading anything, and the page works while the que
     await expect(page.getByRole('button', { name: 'Allow ads' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Non-personalised ads only' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'No ads' })).toBeVisible();
+    await page.locator('.code b').waitFor({ state: 'visible' });
     await page.getByRole('gridcell').first().click();
     await page.keyboard.press('3');
 });

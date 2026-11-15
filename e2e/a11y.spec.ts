@@ -19,6 +19,7 @@ for (const [theme, mode] of COMBOS) {
         await fresh(page, { 'sudoku-theme': theme, 'sudoku-mode': mode });
         await page.goto('/');
         await expect(cells(page)).toHaveCount(81);
+        await puzzleReady(page);
         expect(await scan(page), 'play tab').toEqual([]);
         await page.getByText('Display settings').click();
         await page.getByText('Your statistics').click();
@@ -37,6 +38,7 @@ for (const [theme, mode] of COMBOS) {
 test('axe: hint card and notes in the board are accessible', async ({ page }) => {
     await fresh(page);
     await page.goto('/');
+    await puzzleReady(page);
     await cells(page).first().click();
     await page.keyboard.press('n');
     await page.keyboard.press('2');
@@ -50,6 +52,7 @@ test('the board is exposed as a grid of rows and cells with names', async ({ pag
     await page.goto('/');
     await expect(page.getByRole('grid')).toHaveAccessibleName(/Sudoku board/);
     await expect(page.getByRole('row')).toHaveCount(9);
+    await puzzleReady(page);
     const labels = await cells(page).evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')));
     expect(labels.every((l) => /^Row \d, column \d, (empty|\d)/.test(l ?? ''))).toBe(true);
 });

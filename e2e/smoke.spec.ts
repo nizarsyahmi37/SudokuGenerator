@@ -74,6 +74,7 @@ test('no console errors or CSP violations while loading and playing', async ({ p
     page.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()); });
     page.on('pageerror', (e) => problems.push(String(e)));
     await page.goto('/');
+    await page.locator('.code b').waitFor({ state: 'visible' });
     await page.getByRole('gridcell').first().click();
     await page.keyboard.press('5');
     await page.getByRole('tab', { name: 'Make a book' }).click();
@@ -94,7 +95,7 @@ test('the app opens again without a connection after a first visit', async ({ pa
     await context.setOffline(true);
     await page.reload();
     await expect(page.getByRole('gridcell')).toHaveCount(81);
-    await expect(page.getByRole('heading', { name: 'SUDOKU' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'SUDOKU' })).toBeVisible();
     await context.setOffline(false);
 });
 
