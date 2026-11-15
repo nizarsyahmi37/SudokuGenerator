@@ -16,7 +16,9 @@ function getWorker(): Worker | null {
             const p = pending.get(e.data.id);
             if (!p) return;
             pending.delete(e.data.id);
-            if ('error' in e.data) p.fail(new Error(e.data.error)); else p.resolve(e.data.game);
+            const d = e.data as Partial<{ game: Game | null; error: string }>;
+            // Anything that is not a game (or an honest null for a save that does not fit) counts as a failure, so the page makes the puzzle itself.
+            if (d.error !== undefined || d.game === undefined) p.fail(new Error(d.error ?? 'bad reply')); else p.resolve(d.game);
         };
         w.onmessageerror = () => { w.onerror?.(new ErrorEvent('error')); };
         w.onerror = () => {
@@ -59,7 +61,7 @@ function ask(req: Req, local: () => Game | null): Promise<Game | null> {
 
 /** A new puzzle, made in a background worker when the browser has one. The same seed and level always give the same puzzle. */
 export const newGameAsync = (seed: string, level: Level, kind: Kind, limit: number) =>
-    ask({ op: 'new', seed, level, kind, limit }, () => newGame(seed, level, kind, limit)) as Promise<Game>;
+    ask({ op: 'new', seed, level, kind, limit }, () => newGame(seed, level, kind, limit)).then((g) => g ?? newGame(seed, level, kind, limit));
 
 /** Rebuilds a saved game (which regenerates its puzzle from the seed), also off the main thread. */
 export const restoreAsync = (raw: string | null): Promise<Game | null> =>
