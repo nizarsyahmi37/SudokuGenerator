@@ -4,7 +4,8 @@ export const SITE = {
     /** Who runs the site: the data controller named in the privacy policy. */
     operator: process.env.NEXT_PUBLIC_OPERATOR_NAME || '',
     contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || '',
-    url: (process.env.NEXT_PUBLIC_SITE_URL || '').replace(/\/+$/, ''),
+    // Vercel gives every build its production address, so canonical links are right even if the variable was never set.
+    url: (process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '')).replace(/\/+$/, ''),
 };
 
 /** Absolute base URL for canonical links, the sitemap and social cards. Falls back to localhost in development. */
