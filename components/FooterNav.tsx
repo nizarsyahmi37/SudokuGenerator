@@ -11,6 +11,10 @@ export default function FooterNav() {
     return (
         <nav aria-label={t('footer.nav')}>
             <ul>
+                <li><Link href="/how-to-play">{t('footer.howto')}</Link></li>
+                <li><Link href="/techniques">{t('footer.techniques')}</Link></li>
+                <li><Link href="/book-guide">{t('footer.bookGuide')}</Link></li>
+                <li><Link href="/about">{t('footer.about')}</Link></li>
                 <li><Link href="/privacy">{t('footer.privacy')}</Link></li>
                 <li><Link href="/accessibility">{t('footer.accessibility')}</Link></li>
                 {ADS_ENABLED && <li><PrivacyChoicesButton /></li>}
