@@ -38,8 +38,10 @@ export default function ThemeProvider({ children }: { children: ReactNode }) {
         const t = read(K.theme); if (t && THEME_KEYS.includes(t)) setThemeState(t);
         const m = read(K.mode); if (m === 'light' || m === 'dark' || m === 'system') setModePrefState(m);
         const e = read(K.effects);
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        setEffectsState(e ? e === 'on' : !reduce);
+        // Without a saved choice the 3D backdrop starts off for reduced motion, data saver and phone-sized screens, where it costs the most.
+        const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+        const lean = window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(max-width: 640px)').matches || !!conn?.saveData;
+        setEffectsState(e ? e === 'on' : !lean);
         const mq = window.matchMedia('(prefers-color-scheme: dark)');
         setSystemDark(mq.matches);
         /* eslint-enable react-hooks/set-state-in-effect */
