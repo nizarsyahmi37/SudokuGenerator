@@ -2,6 +2,9 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { bookTab, cells, fresh, puzzleReady } from './helpers';
 
+/** Every content page, including the guides, which carry diagrams and long text. */
+const PAGES = ['/privacy', '/accessibility', '/how-to-play', '/techniques', '/techniques/x-wing', '/techniques/naked-single', '/techniques/trial-and-error', '/book-guide', '/about'];
+
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 const COMBOS: Array<[string, string]> = [['cosmos', 'dark'], ['forest', 'light'], ['desert', 'dark'], ['sakura', 'light'], ['classic', 'light'], ['cyber', 'dark'], ['candy', 'light'], ['arctic', 'dark']];
 
@@ -12,6 +15,7 @@ async function scan(page: Page) {
 
 for (const [theme, mode] of COMBOS) {
     test(`axe: no WCAG 2.2 AA violations (${theme}, ${mode})`, async ({ page }) => {
+        test.setTimeout(240_000);
         await fresh(page, { 'sudoku-theme': theme, 'sudoku-mode': mode });
         await page.goto('/');
         await expect(cells(page)).toHaveCount(81);
@@ -22,7 +26,8 @@ for (const [theme, mode] of COMBOS) {
         await bookTab(page).click();
         await expect(page.getByRole('heading', { name: 'Choose your puzzles' })).toBeVisible();
         expect(await scan(page), 'book tab').toEqual([]);
-        for (const path of ['/privacy', '/accessibility']) {
+        if (theme !== 'forest' && theme !== 'cosmos') return; // the content pages are scanned in one light and one dark theme
+        for (const path of PAGES) {
             await page.goto(path);
             expect(await scan(page), path).toEqual([]);
         }
@@ -52,7 +57,7 @@ test('the board is exposed as a grid of rows and cells with names', async ({ pag
 test('reflow: no horizontal scrolling at 320 CSS pixels (400% zoom) on every view', async ({ page }) => {
     await fresh(page);
     await page.setViewportSize({ width: 320, height: 640 });
-    for (const path of ['/', '/privacy', '/accessibility']) {
+    for (const path of ['/', ...PAGES]) {
         await page.goto(path);
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         expect(overflow, path).toBeLessThanOrEqual(1);

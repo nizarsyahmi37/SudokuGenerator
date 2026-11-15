@@ -155,3 +155,23 @@ test('scripts run only with a fresh nonce: no unsafe-inline for scripts, and the
     });
     expect(ran).toBe(0);
 });
+
+test('the guide pages are real, linked and in the sitemap', async ({ page, request }) => {
+    const sitemap = await (await request.get('/sitemap.xml')).text();
+    const paths = ['/how-to-play', '/techniques', '/techniques/naked-single', '/techniques/hidden-single', '/techniques/locked-candidates', '/techniques/naked-pair', '/techniques/hidden-pair', '/techniques/naked-triple',
+        '/techniques/hidden-triple', '/techniques/x-wing', '/techniques/xy-wing', '/techniques/swordfish', '/techniques/xyz-wing', '/techniques/trial-and-error', '/book-guide', '/about'];
+    for (const path of paths) {
+        expect(sitemap, path).toContain(path);
+        const res = await page.goto(path);
+        expect(res?.status(), path).toBe(200);
+        await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+        const words = (await page.locator('main').innerText()).split(/\s+/).length;
+        expect(words, `${path} has real text`).toBeGreaterThan(path === '/techniques' ? 150 : 250);
+    }
+    await page.goto('/techniques/x-wing');
+    await expect(page.getByRole('img', { name: /rectangle at rows 2 and 7/ })).toBeVisible();
+    // Reachable from the home page and the footer.
+    await page.goto('/');
+    for (const name of ['How to play', 'Solving techniques', 'Make a puzzle book', 'About']) await expect(page.getByRole('navigation', { name: 'Legal and help' }).getByRole('link', { name })).toBeVisible();
+    expect((await page.goto('/techniques/not-a-technique'))?.status()).toBe(404);
+});
