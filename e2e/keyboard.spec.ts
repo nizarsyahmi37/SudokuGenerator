@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { cells, emptyCellIndex, fresh } from './helpers';
+import { cells, emptyCellIndex, fresh, puzzleReady } from './helpers';
 
-test.beforeEach(async ({ page }) => { await fresh(page); await page.goto('/'); await expect(cells(page)).toHaveCount(81); });
+test.beforeEach(async ({ page }) => { await fresh(page); await page.goto('/'); await expect(cells(page)).toHaveCount(81); await puzzleReady(page); });
 
 test('skip link is the first tab stop and moves focus to the main content', async ({ page }) => {
     await page.keyboard.press('Tab');

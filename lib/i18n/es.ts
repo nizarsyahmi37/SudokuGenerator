@@ -171,6 +171,7 @@ export const es: Translation = {
     'export.kind.blank': 'en blanco',
     'export.kind.solved': 'resuelto',
     'export.kind.both': 'en blanco y resuelto',
+    'msg.preparing': 'Preparando tu sudoku…',
     'msg.importFailed': 'No se pudo abrir ese archivo. {error}',
     'ad.label': 'Publicidad',
     'controls.label': 'Controles del juego',

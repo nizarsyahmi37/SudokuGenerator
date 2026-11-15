@@ -2,9 +2,10 @@
 
 import { useCallback, useEffect, useId, useMemo, useReducer, useRef, useState } from 'react';
 import { LEVELS, LEVEL_NAMES, findConflicts, type Level } from '../lib/sudoku';
-import { MISTAKE_LIMITS, dailyInfo, newGame, noteDigits, parseShare, reducer, restore, serialize, shareLink, type Action, type Game as GameState } from '../lib/game';
+import { MISTAKE_LIMITS, dailyInfo, noteDigits, parseShare, reducer, serialize, shareLink, type Action, type Game as GameState } from '../lib/game';
 import { TECHNIQUE_NAMES, cellName, explainNext, type Hint } from '../lib/logic';
 import { randomSeed } from '../lib/rng';
+import { newGameAsync, restoreAsync } from '../lib/gameClient';
 import { emptyStats, formatTime, loadStats, recordStart, recordWin, saveStats, streaks, totals, type Stats } from '../lib/stats';
 import { backupFileName, makeBackup, mergeStats, parseBackup } from '../lib/backup';
 import { downloadBlob } from '../lib/download';
@@ -64,6 +65,8 @@ export default function Game() {
     const cellRefs = useRef<Array<HTMLDivElement | null>>([]);
     const startedIds = useRef(new Set<string>());
     const booted = useRef(false);
+    const loadToken = useRef(0);
+    const [preparing, setPreparing] = useState(false);
 
     const gameId = game ? `${game.kind}:${game.seed}:${game.level}` : '';
     const today = dailyInfo();
@@ -77,21 +80,26 @@ export default function Game() {
         try { lim = Number(localStorage.getItem(LIMIT_KEY)) || 0; } catch { /* storage unavailable */ }
         if (!(MISTAKE_LIMITS as readonly number[]).includes(lim)) lim = 0;
         setLimit(lim);
+        const token = ++loadToken.current;
+        setPreparing(true);
+        const done = (g: GameState | null, msg?: Msg) => {
+            if (token !== loadToken.current) return; // the player already asked for something else
+            if (g) dispatch({ type: 'load', game: g });
+            if (msg) setMessage(msg);
+            setPreparing(false);
+        };
         const shared = parseShare(window.location.search);
         if (shared) {
-            dispatch({ type: 'load', game: newGame(shared.seed, shared.level, 'shared', lim) });
-            setMessage(say('msg.shared', { level: shared.level }));
             window.history.replaceState(null, '', window.location.pathname);
+            void newGameAsync(shared.seed, shared.level, 'shared', lim).then((g) => done(g, say('msg.shared', { level: shared.level })));
             return;
         }
-        let saved = null;
-        try { saved = restore(localStorage.getItem(SAVE_KEY)); } catch { /* storage unavailable */ }
-        if (saved) {
-            dispatch({ type: 'load', game: saved });
-            setMessage(say(saved.won ? 'msg.welcomeSolved' : 'msg.welcomeRestored'));
-        } else {
-            dispatch({ type: 'load', game: newGame(randomSeed(), 5, 'random', lim) });
-        }
+        let raw: string | null = null;
+        try { raw = localStorage.getItem(SAVE_KEY); } catch { /* storage unavailable */ }
+        void restoreAsync(raw).then((saved) => {
+            if (saved) done(saved, say(saved.won ? 'msg.welcomeSolved' : 'msg.welcomeRestored'));
+            else void newGameAsync(randomSeed(), 5, 'random', lim).then((g) => done(g));
+        });
     }, []);
 
     // ---- keep the clock running and the save up to date ----
@@ -138,10 +146,17 @@ export default function Game() {
         }
     }, [game, stats]);
 
-    const begin = useCallback((g: GameState) => {
-        dispatch({ type: 'load', game: g });
-        setSelected(null); setHint(null); setWrongCell(null); setNotesMode(false);
-        setMessage(say('msg.newReady', { level: g.level }));
+    /** Starts a puzzle made in the background. If the player asks for another before it is ready, only the latest one is used. */
+    const begin = useCallback((make: Promise<GameState>, note?: (g: GameState) => Msg) => {
+        const token = ++loadToken.current;
+        setPreparing(true);
+        void make.then((g) => {
+            if (token !== loadToken.current) return;
+            dispatch({ type: 'load', game: g });
+            setSelected(null); setHint(null); setWrongCell(null); setNotesMode(false);
+            setMessage(note ? note(g) : say('msg.newReady', { level: g.level }));
+            setPreparing(false);
+        });
     }, []);
 
     const touch = useCallback(() => {
@@ -165,7 +180,7 @@ export default function Game() {
     const filledCount = game ? game.board.filter(Boolean).length : 0;
     const full = !!game && !game.revealed && game.board.every(Boolean);
     const autoMessage: Msg | null = game?.lost ? say('msg.gameOver', { n: game.mistakes }, 'err') : full ? (game.won ? say('msg.solved', undefined, 'ok') : say('msg.fullWrong', undefined, 'err')) : null;
-    const shown = autoMessage ?? message;
+    const shown = preparing ? say('msg.preparing') : autoMessage ?? message;
 
     const place = (digit: number) => {
         if (!game || selected === null) { setMessage(say('msg.selectCell')); return; }
@@ -244,13 +259,12 @@ export default function Game() {
         setMessage(say('msg.solution'));
     };
 
-    const newRandom = (level: Level) => begin(newGame(randomSeed(), level, 'random', limit));
+    const newRandom = (level: Level) => begin(newGameAsync(randomSeed(), level, 'random', limit));
     const chooseLimit = (n: number) => { setLimit(n); try { localStorage.setItem(LIMIT_KEY, String(n)); } catch { /* storage unavailable */ } };
     const fillNotes = () => { if (game && !game.won && !game.lost && !game.revealed) { act({ type: 'fillNotes' }); setNotesMode(true); setMessage(say('msg.notesFilled')); } };
     const playDaily = () => {
         if (game && game.kind === 'daily' && game.seed === today.seed) { setMessage(say('msg.alreadyDaily')); return; }
-        begin(newGame(today.seed, today.level, 'daily', limit));
-        setMessage(say('msg.daily', { level: today.level }));
+        begin(newGameAsync(today.seed, today.level, 'daily', limit), () => say('msg.daily', { level: today.level }));
     };
     const share = async () => {
         if (!game) return;
@@ -351,7 +365,7 @@ export default function Game() {
                         {game && <p className="code">{t(game.kind === 'daily' ? 'board.kind.daily' : game.kind === 'shared' ? 'board.kind.shared' : 'board.kind.random')} <b dir="ltr">{game.seed}</b> · {game.limit ? t('board.mistakesOf', { n: game.mistakes, limit: game.limit }) : tp('board.mistakes', game.mistakes)} · {tp('board.hints', game.hintsUsed)}</p>}
 
                         <div className="grid-wrap">
-                        <div className={`grid${game?.won ? ' won' : ''}${game?.paused ? ' paused' : ''}`} inert={!!game?.paused} role="grid" dir="ltr" aria-label={t('board.label')} onKeyDown={onGridKey}>
+                        <div className={`grid${game?.won ? ' won' : ''}${game?.paused ? ' paused' : ''}`} inert={!!game?.paused} role="grid" dir="ltr" aria-busy={preparing} aria-label={t('board.label')} onKeyDown={onGridKey}>
                             {Array.from({ length: 9 }, (_, r) => (
                                 <div className="row" role="row" key={r}>
                                     {Array.from({ length: 9 }, (_, c) => {

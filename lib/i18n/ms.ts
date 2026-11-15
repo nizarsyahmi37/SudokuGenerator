@@ -171,6 +171,7 @@ export const ms: Translation = {
     'export.kind.blank': 'kosong',
     'export.kind.solved': 'selesai',
     'export.kind.both': 'kosong dan selesai',
+    'msg.preparing': 'Menyediakan teka-teki anda…',
     'msg.importFailed': 'Tidak dapat membuka fail itu. {error}',
     'ad.label': 'Iklan',
     'controls.label': 'Kawalan permainan',

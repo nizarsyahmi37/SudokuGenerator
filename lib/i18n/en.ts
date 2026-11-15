@@ -183,6 +183,7 @@ export const en = {
     'export.kind.blank': 'blank',
     'export.kind.solved': 'solved',
     'export.kind.both': 'blank and solved',
+    'msg.preparing': 'Preparing your puzzle…',
     'msg.importFailed': 'Could not open that file. {error}',
     'ad.label': 'Advertisement',
     'controls.label': 'Game controls',

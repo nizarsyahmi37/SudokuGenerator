@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { cells, emptyCellIndex, fresh } from './helpers';
+import { cells, emptyCellIndex, fresh, puzzleReady } from './helpers';
 
-test.beforeEach(async ({ page }) => { await fresh(page); await page.goto('/'); await expect(cells(page)).toHaveCount(81); });
+test.beforeEach(async ({ page }) => { await fresh(page); await page.goto('/'); await expect(cells(page)).toHaveCount(81); await puzzleReady(page); });
 
 const timer = (page: import('@playwright/test').Page) => page.locator('[role=timer]');
 const code = (page: import('@playwright/test').Page) => page.locator('.code b');
@@ -45,6 +45,7 @@ test('a share link reopens exactly the same puzzle', async ({ page, context }) =
 test('invalid share links are ignored', async ({ page }) => {
     await page.goto('/?seed=%3Cscript%3E&level=99');
     await expect(cells(page)).toHaveCount(81);
+    await puzzleReady(page);
     await expect(page.locator('.board-panel [role=status]')).not.toContainText('shared');
 });
 
@@ -152,6 +153,7 @@ test('progress can be saved to a file and opened in another browser', async ({ p
     await fresh(other);
     await other.goto('/');
     await expect(cells(other)).toHaveCount(81);
+    await puzzleReady(other);
     await other.locator('.file-btn input').setInputFiles(path);
     await expect(other.locator('.board-panel [role=status]')).toContainText('Progress imported');
     await expect(other.locator('.code b')).toHaveText(seed!);

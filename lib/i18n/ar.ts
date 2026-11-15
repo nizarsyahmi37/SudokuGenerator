@@ -183,6 +183,7 @@ export const ar: Translation = {
     'export.kind.blank': 'الفارغة',
     'export.kind.solved': 'المحلولة',
     'export.kind.both': 'الفارغة والمحلولة',
+    'msg.preparing': 'جارٍ تجهيز لغزك…',
     'msg.importFailed': 'تعذر فتح هذا الملف. {error}',
     'ad.label': 'إعلان',
     'controls.label': 'أدوات اللعبة',

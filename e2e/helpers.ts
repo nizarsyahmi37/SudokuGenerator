@@ -16,3 +16,6 @@ export const cells = (page: Page) => page.getByRole('gridcell');
 export const emptyCellIndex = (page: Page) => page.evaluate(() => [...document.querySelectorAll('[role=gridcell]')].findIndex((c) => (c.getAttribute('aria-label') ?? '').includes('empty')));
 export const playTab = (page: Page) => page.getByRole('tab', { name: 'Play' });
 export const bookTab = (page: Page) => page.getByRole('tab', { name: 'Make a book' });
+
+/** Waits until the puzzle has been made (it is built in the background, so the empty board shows first). */
+export const puzzleReady = (page: Page) => page.locator('.code b').waitFor({ state: 'visible' });
