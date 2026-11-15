@@ -31,11 +31,34 @@ All notable changes to this project are recorded here. Commits follow [Conventio
 | `backup` | Saving progress to a file and opening it |
 | `contributing`, `github` | Contributor guide and issue templates |
 | `release` | Version bumps |
+| `guide`, `about` | Guide pages and the about page |
 | `readme`, `changelog`, `testing` | Documentation |
 
 ## [Unreleased]
 
 _Nothing yet._
+
+## [1.3.0] - 2026-11-16
+
+### Features
+
+- **guide:** add a solving techniques guide with a diagram for each technique ([`4463480`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/44634808c73beeb5f3e75cf809268a349e704b55))
+- **guide:** add a how-to-play guide ([`c38fb96`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/c38fb964637cb1cb5f3d74467e3050a9350280c2))
+- **guide:** add a guide to making a sudoku puzzle book ([`b0a2649`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/b0a2649159f6d864e034ad43aa959cb05f9a89aa))
+- **about:** add an about page ([`43ff7ab`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/43ff7abe9b8fe643b1195dc00483a500ae1b27c7))
+- **seo:** link the guides from the footer and home page and add them to the sitemap ([`97932d2`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/97932d24d8f28a2704f4383bc704e0f52a9ca859))
+
+### Bug fixes
+
+- **seo:** use Vercel's production address when the site URL is not set ([`628c31b`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/628c31b4edc52296947fdcbe1bbc2ef6ba25dec5))
+
+### Documentation
+
+- **readme:** describe the guide pages ([`c308795`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/c308795289522148b29399543293d4f7e56bca6d))
+
+### Tests
+
+- **e2e:** check the guide pages are real, accessible and fit at 320 pixels ([`c50f34e`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/c50f34e894ebac4e6082998ba4097076439c14e8))
 
 ## [1.2.0] - 2026-11-15
 
