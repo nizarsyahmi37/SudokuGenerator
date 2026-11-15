@@ -34,6 +34,12 @@ export const LEVEL_NAMES: Record<Level, string> = {
 const MIN_CLUES: Record<Level, number> = { 1: 36, 2: 32, 3: 29, 4: 27, 5: 25, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0 };
 
 
+/**
+ * How many puzzles are carved before settling for the closest one. The budget is a count, not a time, so the same seed
+ * always gives the same puzzle. The hardest levels hit their grade less often, so they get more tries.
+ */
+const ATTEMPTS: Record<Level, number> = { 1: 40, 2: 40, 3: 40, 4: 40, 5: 60, 6: 240, 7: 200, 8: 200, 9: 300, 10: 600 };
+
 const ROW = (i: number) => Math.floor(i / 9);
 const COL = (i: number) => i % 9;
 const BOX = (i: number) => Math.floor(ROW(i) / 3) * 3 + Math.floor(COL(i) / 3);
@@ -158,7 +164,7 @@ function carve(solution: Board, level: Level, rand: Rand): { puzzle: Board; grad
  */
 export function generatePuzzle(level: Level = 5, rand: Rand = Math.random): Puzzle {
     let best: Puzzle | null = null;
-    for (let attempt = 0; attempt < (level >= 6 ? 120 : 40); attempt++) {
+    for (let attempt = 0; attempt < ATTEMPTS[level]; attempt++) {
         const solution = generateSolved(rand);
         const { puzzle, grade } = carve(solution, level, rand);
         if (!best || grade > best.grade) best = { puzzle, solution, grade };
