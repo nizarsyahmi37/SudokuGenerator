@@ -70,6 +70,11 @@ Copy `.env.example` to `.env.local`. Every variable is optional, and `.env.local
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Contact address in the privacy policy and accessibility statement |
 | `NEXT_PUBLIC_ADSENSE_CLIENT` | AdSense publisher id (`ca-pub-…`). Leave empty for no ads |
 | `NEXT_PUBLIC_ADSENSE_SLOT`, `_SLOT_PLAY`, `_SLOT_BOOK` | Ad unit ids |
+| `ERROR_WEBHOOK_URL`, `ERROR_WEBHOOK_FORMAT` | Optional alerts for new errors (server-side only) |
+
+### Error alerts
+
+Browser errors (script errors, unhandled promises, crashed pages) and server errors are written to the runtime log as `[client-error]` and `[server-error]` lines: in Vercel open **Observability > Logs** and search for `-error`. To be told when something new breaks, set `ERROR_WEBHOOK_URL` (and `ERROR_WEBHOOK_FORMAT` as `discord`, `slack`, `ntfy` or `json`) in the Vercel environment variables. The first occurrence of each distinct error is sent, repeats are dropped, and at most 10 alerts go out per hour. The variables are server-side only. For history beyond Vercel's log retention, add a Vercel Log Drain (paid plans).
 
 ### Ads and consent
 

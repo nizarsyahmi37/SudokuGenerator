@@ -13,6 +13,8 @@ const securityHeaders = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     poweredByHeader: false,
+    // Which release an error report came from (Vercel sets the commit id at build time).
+    env: { NEXT_PUBLIC_BUILD_ID: (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7) },
     reactStrictMode: true,
     // Only the Playwright test servers set this, so two builds can sit side by side. Vercel uses the default.
     distDir: process.env.NEXT_DIST_DIR || '.next',
