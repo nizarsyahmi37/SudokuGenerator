@@ -285,3 +285,39 @@ table.stats thead th { background: var(--panel-2); }
 
 /* On narrow screens the stat row can wrap once the game has loaded; reserving both rows stops the board from jumping. */
 @media (max-width: 520px) { .statbar { min-height: 76px; align-content: flex-start; } }
+
+/* ---- guide pages ---- */
+.article .lead { margin: 0 0 18px; font-size: 1.15rem; color: var(--muted); }
+.article h3 { margin: 18px 0 4px; font-size: 1.05rem; }
+.article ol, .article ul { padding-inline-start: 1.3rem; }
+.article li { margin: 4px 0; }
+.article .play-cta { margin: 30px 0 0; }
+.cta-link { display: inline-block; padding: 12px 22px; border-radius: 12px; background: var(--a1); color: var(--on-a1) !important; font-weight: 700; text-decoration: none; }
+.cta-link:hover { filter: brightness(1.08); }
+.article figure { margin: 18px 0; }
+.article figcaption { margin-top: 8px; color: var(--muted); font-size: 0.95rem; }
+.diagram { display: block; width: min(100%, 360px); height: auto; border-radius: 10px; background: var(--panel-2); }
+.diagram .d-line { stroke: var(--line-thin); stroke-width: 1; }
+.diagram .d-line-box { stroke: var(--line-box); stroke-width: 2.5; }
+.diagram .d-given { fill: var(--cell-given); }
+.diagram .d-pattern { fill: var(--cell-sel); }
+.diagram .d-target { fill: var(--a1); }
+.diagram .d-cut { fill: var(--cell-conflict); }
+.diagram .d-text { font-family: var(--font-body), sans-serif; font-weight: 700; }
+.diagram .d-text-given { fill: var(--given-text); }
+.diagram .d-text-pattern { fill: var(--text); }
+.diagram .d-text-target { fill: var(--on-a1); }
+.diagram .d-text-cut { fill: var(--conflict-text); }
+.tech-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; padding: 0 !important; list-style: none; }
+.tech-cards li { margin: 0; }
+.tech-cards a { display: block; height: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel-2); text-decoration: none; }
+.tech-cards a:hover { background: var(--bg-glow); }
+.tech-cards strong { display: block; font-size: 1.05rem; }
+.tech-cards span { display: block; margin-top: 2px; font-size: 0.9rem; color: var(--muted); }
+.pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+.home-intro { position: relative; z-index: 1; max-width: 1040px; margin: 16px auto 0; padding: 20px 22px; line-height: 1.55; }
+.home-intro h2 { margin: 0 0 8px; font-size: 1.25rem; }
+.home-intro p { margin: 0 0 10px; }
+.home-intro ul { display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 0; margin: 10px 0 0; list-style: none; }
+.home-intro a { color: var(--a1); font-weight: 600; text-underline-offset: 3px; }
+.legal { overflow-wrap: anywhere; }
