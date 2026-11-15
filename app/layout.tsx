@@ -23,6 +23,8 @@ export const metadata: Metadata = {
     openGraph: { type: 'website', siteName: SITE.name, title: TITLE, description: SITE_DESCRIPTION, url: '/', locale: 'en_US' },
     twitter: { card: 'summary_large_image', title: TITLE, description: SITE_DESCRIPTION },
     robots: { index: true, follow: true },
+    // Lets AdSense verify ownership of the site without loading any ad code (the ad script itself waits for consent).
+    ...(process.env.NEXT_PUBLIC_ADSENSE_CLIENT ? { other: { 'google-adsense-account': process.env.NEXT_PUBLIC_ADSENSE_CLIENT } } : {}),
     formatDetection: { telephone: false, email: false, address: false },
 };
 
