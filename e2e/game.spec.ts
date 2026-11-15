@@ -57,7 +57,7 @@ test('the daily puzzle is the same for everyone', async ({ page, browser }) => {
     await fresh(other);
     await other.goto(page.url());
     await other.getByRole('button', { name: /^Daily puzzle/ }).click();
-    expect(await other.evaluate(() => [...document.querySelectorAll('[role=gridcell]')].map((c) => c.getAttribute('aria-label')).join('|'))).toBe(first);
+    await expect.poll(() => other.evaluate(() => [...document.querySelectorAll('[role=gridcell]')].map((c) => c.getAttribute('aria-label')).join('|'))).toBe(first); // the puzzle is made in the background
     await other.close();
 });
 

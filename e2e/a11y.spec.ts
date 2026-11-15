@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { bookTab, cells, fresh } from './helpers';
+import { bookTab, cells, fresh, puzzleReady } from './helpers';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 const COMBOS: Array<[string, string]> = [['cosmos', 'dark'], ['forest', 'light'], ['desert', 'dark'], ['sakura', 'light'], ['classic', 'light'], ['cyber', 'dark'], ['candy', 'light'], ['arctic', 'dark']];
@@ -67,6 +67,7 @@ test('200% zoom: the main controls stay visible and usable', async ({ page }) =>
     await page.setViewportSize({ width: 640, height: 450 }); // a 1280 x 900 window at 200%
     await page.goto('/');
     await expect(page.getByRole('grid')).toBeVisible();
+    await puzzleReady(page);
     await expect(page.getByRole('button', { name: 'Hint', exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Hint', exact: true }).click();
     await expect(page.locator('.hint-card')).toBeVisible();
