@@ -17,6 +17,9 @@ Play sudoku at ten difficulty levels, get hints that explain why, and turn puzzl
 - **Themes.** Ten themes, each in light and dark mode (or match your device), with a Three.js backdrop and Phaser particle effects you can turn off.
 - **Export** the current board as PDF, PNG or JPG, blank, solved or both, in the current theme or plain black and white.
 
+### Learn
+- **Guides with real text:** [/how-to-play](https://sudoku.nizarsyahmi37.com/how-to-play) (rules, method, levels), a page for each solving technique with an accessible diagram (`/techniques/…`, content in `lib/guide.ts`), a puzzle book guide (`/book-guide`) and an about page (`/about`). They are linked from the footer and the home page and listed in the sitemap.
+
 ### Make a book
 - **Contents:** choose how many puzzles of each level, page size, one or two puzzles per page, theme and light or dark paper. Solutions go at the back, four to a page.
 - **Cover options:** custom subtitle, colours (text colours adjust so they stay readable), an optional PNG or JPEG picture with a text description, and the large background grid.
@@ -107,7 +110,7 @@ What ships with the app, with nothing to set up on Vercel: security headers incl
 ## Project layout
 
 ```
-app/              App Router: layout, page, policies, metadata files, error pages, /ads.txt, /api/health
+app/              App Router: layout, page, guides (how-to-play, techniques, book-guide, about), policies, metadata files, error pages, /ads.txt, /api/health
 proxy.ts          Content-Security-Policy with a nonce for every page
 components/       Game, book builder, preview, theme, language, consent and ad components
 lib/i18n/         Interface text in each language
