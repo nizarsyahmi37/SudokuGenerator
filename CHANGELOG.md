@@ -37,6 +37,29 @@ All notable changes to this project are recorded here. Commits follow [Conventio
 
 _Nothing yet._
 
+## [1.2.0] - 2026-11-15
+
+### Features
+
+- **book:** draw an ISBN barcode on the back cover from the number you type ([`d27a008`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/d27a0085d97762a8aeca5839548c19b18a245c86))
+- **monitoring:** alert on new errors and log server errors too ([`8484d80`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/8484d808066c8c11279fe6a30cd1b915bd5ca2a7))
+- **ads:** add the AdSense verification tag and a step-by-step setup guide ([`b81cdf8`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/b81cdf8d7386af3a1a249e5151ec85bcc27ec772))
+
+### Bug fixes
+
+- **generator:** give the hardest levels more tries so puzzles grade as asked ([`8878635`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/887863580d550f423a109aeda7a871dc8dac2444))
+
+### Performance
+
+- **game:** make puzzles in a background worker so new games never freeze the page ([`0406e5c`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/0406e5c41f0bf5be1e5be94e09a6a9416993fe11))
+- **effects:** bundle only the Three.js classes the backdrops use ([`b03737e`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/b03737e990badb24dad48098d39ed9ba20eb9194))
+- **effects:** start the 3D backdrop off for phones, data saver and reduced motion ([`33d0f1c`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/33d0f1cc1fcb36d152b91230c72da05e9a5d687f))
+- **app:** let pages enter the back/forward cache ([`0a80058`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/0a80058cbd0e9825eefd3f5cfe38c17ba0fade30))
+
+### Tests
+
+- **e2e:** wait for the background puzzle before using the board ([`07178fb`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/07178fb80f73f316f7217c247582c4f754d55efc))
+
 ## [1.1.0] - 2026-11-15
 
 ### Features
