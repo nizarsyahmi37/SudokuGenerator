@@ -1,8 +1,9 @@
 import type * as THREE_NS from 'three';
+import type * as THREE_LITE from './three-lite';
 import type { RGB } from './palette';
 import type { Theme } from './themes';
 
-type T3 = typeof THREE_NS;
+type T3 = typeof THREE_LITE;
 export type SceneUpdate = (t: number, dt: number) => void;
 
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);

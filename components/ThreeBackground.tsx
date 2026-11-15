@@ -24,7 +24,7 @@ export default function ThreeBackground() {
             });
             await new Promise((r) => setTimeout(r, 2000)); // a little longer, so the first seconds belong to the game
             if (disposed) return;
-            const [THREE, { buildScene }] = await Promise.all([import('three'), import('../lib/scenes3d')]);
+            const [THREE, { buildScene }] = await Promise.all([import('../lib/three-lite'), import('../lib/scenes3d')]);
             if (disposed) return;
             const th = getTheme(theme, mode);
             const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
