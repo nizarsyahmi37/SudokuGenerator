@@ -18,6 +18,7 @@ function getWorker(): Worker | null {
             pending.delete(e.data.id);
             if ('error' in e.data) p.fail(new Error(e.data.error)); else p.resolve(e.data.game);
         };
+        w.onmessageerror = () => { w.onerror?.(new ErrorEvent('error')); };
         w.onerror = () => {
             // The worker could not run (blocked, unsupported, failed to load): give up on it and answer everything on the page instead.
             broken = true; worker = null;
@@ -35,13 +36,24 @@ function getWorker(): Worker | null {
 
 type Req = GameRequest extends infer R ? (R extends { id: number } ? Omit<R, 'id'> : never) : never;
 
+/** How long the background worker gets before the page makes the puzzle itself (a worker that loads but never answers must not leave the board empty). */
+const WORKER_PATIENCE_MS = 6000;
+
 function ask(req: Req, local: () => Game | null): Promise<Game | null> {
     const w = getWorker();
     if (!w) return Promise.resolve(local());
-    return new Promise<Game | null>((resolve) => {
+    return new Promise<Game | null>((resolve, reject) => {
         const id = nextId++;
-        pending.set(id, { resolve, fail: () => resolve(local()) });
-        w.postMessage({ ...req, id } as GameRequest);
+        const fallback = () => { try { resolve(local()); } catch (e) { reject(e); } };
+        const timer = setTimeout(() => {
+            // Silent worker: stop using it for good, then answer on the page.
+            if (!pending.delete(id)) return;
+            broken = true; worker = null; w.terminate();
+            for (const [other, p] of pending) { pending.delete(other); p.fail(new Error('worker stalled')); }
+            fallback();
+        }, WORKER_PATIENCE_MS);
+        pending.set(id, { resolve: (g) => { clearTimeout(timer); resolve(g); }, fail: () => { clearTimeout(timer); fallback(); } });
+        try { w.postMessage({ ...req, id } as GameRequest); } catch { pending.delete(id); clearTimeout(timer); fallback(); }
     });
 }
 

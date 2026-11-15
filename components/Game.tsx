@@ -91,14 +91,14 @@ export default function Game() {
         const shared = parseShare(window.location.search);
         if (shared) {
             window.history.replaceState(null, '', window.location.pathname);
-            void newGameAsync(shared.seed, shared.level, 'shared', lim).then((g) => done(g, say('msg.shared', { level: shared.level })));
+            void newGameAsync(shared.seed, shared.level, 'shared', lim).then((g) => done(g, say('msg.shared', { level: shared.level })), () => done(null));
             return;
         }
         let raw: string | null = null;
         try { raw = localStorage.getItem(SAVE_KEY); } catch { /* storage unavailable */ }
-        void restoreAsync(raw).then((saved) => {
+        void restoreAsync(raw).catch(() => null).then((saved) => {
             if (saved) done(saved, say(saved.won ? 'msg.welcomeSolved' : 'msg.welcomeRestored'));
-            else void newGameAsync(randomSeed(), 5, 'random', lim).then((g) => done(g));
+            else void newGameAsync(randomSeed(), 5, 'random', lim).then((g) => done(g), () => done(null));
         });
     }, []);
 
@@ -156,7 +156,7 @@ export default function Game() {
             setSelected(null); setHint(null); setWrongCell(null); setNotesMode(false);
             setMessage(note ? note(g) : say('msg.newReady', { level: g.level }));
             setPreparing(false);
-        });
+        }, () => { if (token === loadToken.current) setPreparing(false); });
     }, []);
 
     const touch = useCallback(() => {
