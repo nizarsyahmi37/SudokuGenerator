@@ -36,6 +36,9 @@ export function proxy(request: NextRequest) {
     headers.set('content-security-policy', csp);
     const response = NextResponse.next({ request: { headers } });
     response.headers.set('content-security-policy', csp);
+    // Pages are per request (for the nonce) but not secret. `no-store` would stop the browser's back/forward cache, so ask for
+    // revalidation instead: the page is still fetched fresh on a normal visit.
+    response.headers.set('cache-control', 'private, no-cache, max-age=0, must-revalidate');
     return response;
 }
 
