@@ -30,13 +30,22 @@ All notable changes to this project are recorded here. Commits follow [Conventio
 | `monitoring` | Error reporting |
 | `backup` | Saving progress to a file and opening it |
 | `contributing`, `github` | Contributor guide and issue templates |
+| `build` | Production build and its settings |
 | `release` | Version bumps |
 | `guide`, `about` | Guide pages and the about page |
 | `readme`, `changelog`, `testing` | Documentation |
 
 ## [Unreleased]
 
-_Nothing yet._
+### Bug fixes
+
+- **game:** treat a worker reply that is not a game as a failure and make the puzzle on the page ([`23588b3`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/23588b3c8d4c6042c0ccd6444e8b4aeb6afeee6c))
+- **game:** never leave the board on "Preparing your puzzle" when the background worker goes silent ([`cf9d002`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/cf9d002498f526a2f5b8155dbab1933ee653205d))
+- **build:** accept a site URL typed without https and never fail the build on a bad one ([`8dfffc8`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/8dfffc8f010dcd23440c34d73da8fbc0237480d5))
+
+### Tests
+
+- **e2e:** wait for the background puzzle in the remaining tests and fix an ambiguous heading ([`e6346f8`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/e6346f8057cedaee3aaf652cffdbee9613fecfa3))
 
 ## [1.3.0] - 2026-11-16
 
