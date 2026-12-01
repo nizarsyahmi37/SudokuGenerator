@@ -37,7 +37,9 @@ All notable changes to this project are recorded here. Commits follow [Conventio
 
 ## [Unreleased]
 
-_Nothing yet._
+### Chores
+
+- **deps:** update pdfkit to 0.21, along with vite, vitest, axe-core and type packages ([`56bb59a`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/56bb59a4a2cb0523ee28eef730a4dfd088953bcd))
 
 ## [1.3.1] - 2026-12-01
 
