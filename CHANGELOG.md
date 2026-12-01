@@ -37,6 +37,10 @@ All notable changes to this project are recorded here. Commits follow [Conventio
 
 ## [Unreleased]
 
+_Nothing yet._
+
+## [1.3.1] - 2026-12-01
+
 ### Bug fixes
 
 - **game:** treat a worker reply that is not a game as a failure and make the puzzle on the page ([`23588b3`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/23588b3c8d4c6042c0ccd6444e8b4aeb6afeee6c))
