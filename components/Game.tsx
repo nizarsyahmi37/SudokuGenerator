@@ -351,6 +351,7 @@ export default function Game() {
             </header>
 
             <main id="main" tabIndex={-1}>
+                <AdSlot placement="header" />
                 <div id={`${uid}-panel-play`} role="tabpanel" aria-labelledby={`${uid}-tab-play`} hidden={tab !== 'play'} className="play">
                     <section className="panel board-panel" aria-labelledby={`${uid}-h-board`}>
                         <h2 id={`${uid}-h-board`} className="sr-only">{t('board.heading')}</h2>

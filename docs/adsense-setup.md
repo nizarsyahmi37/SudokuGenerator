@@ -73,10 +73,11 @@ In Vercel add:
 
 | Name | Value |
 | --- | --- |
+| `NEXT_PUBLIC_ADSENSE_SLOT_HEADER` | the id of the banner under the title (shown on both tabs) |
 | `NEXT_PUBLIC_ADSENSE_SLOT_PLAY` | the id of the play unit |
 | `NEXT_PUBLIC_ADSENSE_SLOT_BOOK` | the id of the book unit |
 
-(Or one `NEXT_PUBLIC_ADSENSE_SLOT` used for both.) Redeploy. A slot stays collapsed until AdSense fills it, and is removed if
+(Or one `NEXT_PUBLIC_ADSENSE_SLOT` used for all of them.) Redeploy. A slot stays collapsed until AdSense fills it, and is removed if
 it cannot be filled, so there is never an empty box. New units can take a while before the first ad appears.
 
 ## 7. Check it works

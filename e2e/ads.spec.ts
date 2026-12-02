@@ -54,7 +54,7 @@ test('a slot stays collapsed until an ad is filled, shows when filled and is rem
     const slot = page.locator('.ad').first();
     await expect(slot).toHaveAttribute('data-state', 'pending');
     expect((await slot.boundingBox())?.height ?? 0).toBeLessThan(2); // blocked network: nothing to show, no empty box
-    // Both placements (play and book) are mounted, so report the status on every slot.
+    // Every placement (header, play and book) is mounted, so report the status on every slot.
     await page.evaluate(() => document.querySelectorAll('ins.adsbygoogle').forEach((i) => i.setAttribute('data-ad-status', 'filled')));
     await expect(slot).toHaveAttribute('data-state', 'filled');
     await expect(page.getByRole('complementary', { name: 'Advertisement' }).first()).toBeVisible();
@@ -86,4 +86,17 @@ test('the production CSP allows the AdSense domains when ads are configured', as
     const csp = (await request.get('/')).headers()['content-security-policy'];
     expect(csp).toContain('https://pagead2.googlesyndication.com');
     expect(csp).toContain('frame-src https://');
+});
+
+test('the header banner sits between the title block and the game, and takes no room until it is filled', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Allow ads' }).click();
+    const header = page.locator('.ad-header');
+    await expect(header).toHaveAttribute('data-state', 'pending');
+    expect((await header.boundingBox())?.height ?? 0).toBeLessThan(2);
+    await page.evaluate(() => document.querySelector('.ad-header ins.adsbygoogle')?.setAttribute('data-ad-status', 'filled'));
+    await expect(header).toBeVisible();
+    const [hero, ad, board] = await Promise.all([page.locator('header.hero').boundingBox(), header.boundingBox(), page.locator('.board-panel').boundingBox()]);
+    expect(ad!.y).toBeGreaterThanOrEqual(hero!.y + hero!.height);
+    expect(ad!.y + ad!.height).toBeLessThanOrEqual(board!.y);
 });

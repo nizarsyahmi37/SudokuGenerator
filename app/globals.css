@@ -161,6 +161,7 @@ progress { appearance: none; -webkit-appearance: none; border: 0; }
 
 /* ---- ads: invisible until an ad is actually filled ---- */
 .ad { margin-top: 16px; padding: 10px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--panel); min-height: 0; }
+.ad-header { margin: 0 0 16px; }
 .ad-label { margin: 0 0 6px; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .ad[data-state="pending"] { height: 0; padding: 0; margin: 0; border: 0; overflow: hidden; }
 

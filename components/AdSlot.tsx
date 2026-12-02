@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from 'react';
 import { useConsent } from './ConsentProvider';
 import { useI18n } from './I18nProvider';
 
-type Placement = 'play' | 'book';
+type Placement = 'header' | 'play' | 'book';
 
 // Ads are configured through env vars. Without a publisher id and an ad unit, nothing is rendered.
 const CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
 const SLOT: Record<Placement, string | undefined> = {
+    header: process.env.NEXT_PUBLIC_ADSENSE_SLOT_HEADER || process.env.NEXT_PUBLIC_ADSENSE_SLOT,
     play: process.env.NEXT_PUBLIC_ADSENSE_SLOT_PLAY || process.env.NEXT_PUBLIC_ADSENSE_SLOT,
     book: process.env.NEXT_PUBLIC_ADSENSE_SLOT_BOOK || process.env.NEXT_PUBLIC_ADSENSE_SLOT,
 };
@@ -51,7 +52,7 @@ export default function AdSlot({ placement }: { placement: Placement }) {
     if (!CLIENT || !slot || !adsAllowed || state === 'unfilled') return null;
 
     return (
-        <aside className="ad" data-state={state} aria-label={t('ad.label')}>
+        <aside className={`ad ad-${placement}`} data-state={state} aria-label={t('ad.label')}>
             <p className="ad-label" aria-hidden="true">{t('ad.label')}</p>
             <ins className="adsbygoogle" style={{ display: 'block' }} data-ad-client={CLIENT} data-ad-slot={slot} data-ad-format="auto" data-full-width-responsive="true" ref={ins} />
         </aside>

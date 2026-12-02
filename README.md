@@ -72,7 +72,7 @@ Copy `.env.example` to `.env.local`. Every variable is optional, and `.env.local
 | `NEXT_PUBLIC_SITE_NAME`, `NEXT_PUBLIC_OPERATOR_NAME` | Names shown in the footer, metadata and policies |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Contact address in the privacy policy and accessibility statement |
 | `NEXT_PUBLIC_ADSENSE_CLIENT` | AdSense publisher id (`ca-pub-…`). Leave empty for no ads |
-| `NEXT_PUBLIC_ADSENSE_SLOT`, `_SLOT_PLAY`, `_SLOT_BOOK` | Ad unit ids |
+| `NEXT_PUBLIC_ADSENSE_SLOT`, `_SLOT_HEADER`, `_SLOT_PLAY`, `_SLOT_BOOK` | Ad unit ids |
 | `ERROR_WEBHOOK_URL`, `ERROR_WEBHOOK_FORMAT` | Optional alerts for new errors (server-side only) |
 
 ### Error alerts
