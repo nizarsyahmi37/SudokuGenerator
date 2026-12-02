@@ -86,6 +86,7 @@ test('the production CSP allows the AdSense domains when ads are configured', as
     const csp = (await request.get('/')).headers()['content-security-policy'];
     expect(csp).toContain('https://pagead2.googlesyndication.com');
     expect(csp).toContain('frame-src https://');
+    expect(csp).toContain('https://*.adtrafficquality.google'); // Google's ad traffic quality checks
 });
 
 test('the header banner sits between the title block and the game, and takes no room until it is filled', async ({ page }) => {

@@ -7,7 +7,7 @@ import { NextResponse, type NextRequest } from 'next/server';
  * Next.js reads the nonce from this header and puts it on its own scripts and styles.
  */
 const ADS = Boolean(process.env.NEXT_PUBLIC_ADSENSE_CLIENT);
-const ADS_HOSTS = 'https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.gstatic.com https://*.doubleclick.net https://fundingchoicesmessages.google.com';
+const ADS_HOSTS = 'https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.gstatic.com https://*.doubleclick.net https://fundingchoicesmessages.google.com https://*.adtrafficquality.google';
 
 export function proxy(request: NextRequest) {
     const nonce = btoa(crypto.randomUUID());
