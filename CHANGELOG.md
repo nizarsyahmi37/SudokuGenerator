@@ -37,7 +37,9 @@ All notable changes to this project are recorded here. Commits follow [Conventio
 
 ## [Unreleased]
 
-_Nothing yet._
+### Bug fixes
+
+- **ads:** show the play ad between the new game controls and the statistics ([`7c18c61`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/7c18c617e27d9715ef8c700e73f9b07bf1d023aa))
 
 ## [1.4.1] - 2026-12-02
 
