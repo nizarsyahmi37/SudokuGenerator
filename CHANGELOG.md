@@ -37,6 +37,10 @@ All notable changes to this project are recorded here. Commits follow [Conventio
 
 ## [Unreleased]
 
+_Nothing yet._
+
+## [1.4.0] - 2026-12-02
+
 ### Features
 
 - **ads:** add a header ad slot between the title block and the game ([`de9efb7`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/de9efb7e3bebd87a98355cdd494fc7664bbf3a3f))
