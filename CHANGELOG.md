@@ -37,6 +37,10 @@ All notable changes to this project are recorded here. Commits follow [Conventio
 
 ## [Unreleased]
 
+_Nothing yet._
+
+## [1.4.1] - 2026-12-02
+
 ### Bug fixes
 
 - **ads:** allow Google's ad traffic quality check in the content security policy ([`9c21675`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/9c216755c1a253f2e77a80aab5f5a67fa5133ae2))
