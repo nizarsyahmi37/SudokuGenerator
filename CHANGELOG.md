@@ -37,9 +37,16 @@ All notable changes to this project are recorded here. Commits follow [Conventio
 
 ## [Unreleased]
 
+### Features
+
+- **ads:** add a header ad slot between the title block and the game ([`de9efb7`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/de9efb7e3bebd87a98355cdd494fc7664bbf3a3f))
+
 ### Chores
 
 - **deps:** update pdfkit to 0.21, along with vite, vitest, axe-core and type packages ([`56bb59a`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/56bb59a4a2cb0523ee28eef730a4dfd088953bcd))
+- **deps:** bump actions/checkout from 4 to 7 ([`9ab88e4`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/9ab88e4514d54c065954c3dd01feadc14dd4bcfe))
+- **deps:** bump actions/setup-node from 4 to 7 ([`a4f7840`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/a4f78402a26a7d45b3a87373414ac99a6d6fde93))
+- **deps:** bump actions/upload-artifact from 4 to 7 ([`fd6680c`](https://github.com/nizarsyahmi37/SudokuGenerator/commit/fd6680c1515469c2a987f5efe730485b8f5fcee6))
 
 ## [1.3.1] - 2026-12-01
 
