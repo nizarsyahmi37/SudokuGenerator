@@ -101,3 +101,14 @@ test('the header banner sits between the title block and the game, and takes no 
     expect(ad!.y).toBeGreaterThanOrEqual(hero!.y + hero!.height);
     expect(ad!.y + ad!.height).toBeLessThanOrEqual(board!.y);
 });
+
+test('the play ad sits between the new game controls and the statistics', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Allow ads' }).click();
+    await page.evaluate(() => document.querySelectorAll('ins.adsbygoogle').forEach((i) => i.setAttribute('data-ad-status', 'filled')));
+    const ad = page.locator('.side .ad-play');
+    await expect(ad).toBeVisible();
+    const [controls, adBox, stats] = await Promise.all([page.locator('.side > .panel').first().boundingBox(), ad.boundingBox(), page.locator('.side > .panel').nth(1).boundingBox()]);
+    expect(adBox!.y).toBeGreaterThanOrEqual(controls!.y + controls!.height);
+    expect(adBox!.y + adBox!.height).toBeLessThanOrEqual(stats!.y);
+});

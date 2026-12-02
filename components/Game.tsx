@@ -484,6 +484,8 @@ export default function Game() {
                             <p className="hint">{t('tool.help')}</p>
                         </section>
 
+                        <AdSlot placement="play" />
+
                         <section className="panel" aria-labelledby={`${uid}-h-stats`}>
                             <details>
                                 <summary id={`${uid}-h-stats`} className="panel-title">{t('stats.title')}</summary>
@@ -542,7 +544,6 @@ export default function Game() {
                                 <button type="button" disabled={exporting} onClick={() => doExport('both')}>{t('export.both')}</button>
                             </div>
                         </section>
-                        <AdSlot placement="play" />
                     </aside>
                 </div>
 
